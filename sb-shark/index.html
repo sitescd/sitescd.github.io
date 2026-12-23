@@ -289,6 +289,16 @@ footer{background:var(--azul);color:#cfe3ee;padding:56px 0 28px;font-size:15px}
 @media(max-width:900px){.cartoes{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.cartoes{gap:12px}.cartao div{padding:12px 13px 14px}.cartao h3{font-size:20px}}
 .galeria{grid-auto-flow:dense}
+
+/* 23/12 (Caio): "Aparelho certo" no azul e a piscina no claro, porque as fotos da piscina já são azuis */
+.porque{background:linear-gradient(180deg,#0a2c3e,var(--azul));color:#fff}
+.porque h2{color:#fff}.porque .sub{color:#cfe3ee}.porque .tag{color:var(--agua)}
+.porque .v{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.porque .v .ic{background:rgba(23,184,212,.16)}.porque .v b{color:#fff}.porque .v span{color:#cfe3ee}
+.piscina{background:var(--fundo);color:var(--texto)}
+.piscina h2{color:var(--azul)}.piscina .sub{color:var(--suave)}.piscina .tag{color:#0b7f96}
+.piscina .lista li{color:var(--texto)}.piscina .lista svg{color:#0e8fa8}
+.cartao{background:#fff;border-color:var(--linha)}.cartao h3{color:var(--azul)}.cartao p{color:var(--suave)}
 </style>
 </head>
 <body>
@@ -358,6 +368,12 @@ footer{background:var(--azul);color:#cfe3ee;padding:56px 0 28px;font-size:15px}
   <div class="chama aparece"><div><b>Reconheceu algum desses?</b><span>Conte o que está acontecendo e a gente te orienta.</span></div><a class="btn btn-zap js-zap" href="#" data-msg="Olá, Syllas! Vi seu site e acho que tenho um vazamento. Pode me ajudar?"><svg><use href="#i-zap"/></svg>Falar com a SB Shark</a></div>
 </div></section>
 
+<section class="porque"><div class="caixa pq-grade">
+  <div class="pq-foto aparece"><img src="img/tecnico-fone.jpg" alt="Técnico com fone de ouvido escutando o vazamento na beira da piscina" loading="lazy"></div>
+  <div class="aparece"><span class="tag">Por que a SB Shark</span><h2>Aparelho certo, para quebrar só onde precisa</h2><p class="sub">Com fone de escuta, câmera e mergulho, a gente procura o vazamento primeiro. A obra, se precisar, fica só no lugar do problema.</p>
+  <div class="vant"><div class="v"><div class="ic"><svg><use href="#i-radar"/></svg></div><div><b>Equipamento</b><span>Escuta eletrônica, câmera e teste de pressão.</span></div></div><div class="v"><div class="ic"><svg><use href="#i-piscina"/></svg></div><div><b>Mergulho</b><span>Inspeção com a piscina cheia.</span></div></div><div class="v"><div class="ic"><svg><use href="#i-chave"/></svg></div><div><b>Acha e conserta</b><span>Também fazemos o reparo.</span></div></div><div class="v"><div class="ic"><svg><use href="#i-doc"/></svg></div><div><b>Laudo técnico</b><span>Com fotos e filmagem do que foi achado.</span></div></div><div class="v"><div class="ic"><svg><use href="#i-escudo"/></svg></div><div><b>Garantia</b><span>O serviço tem garantia.</span></div></div><div class="v"><div class="ic"><svg><use href="#i-ok"/></svg></div><div><b>Pós-venda</b><span>Se precisar, a gente volta.</span></div></div></div></div>
+</div></section>
+
 <section class="piscina" id="piscina"><div class="caixa">
   <div class="pis-grade">
     <div class="mosaico aparece"><img src="img/mergulho-spa.jpg" alt="Mergulhador trabalhando no fundo de um spa" loading="lazy"><img src="img/mergulho-azul.jpg" alt="Mergulhador inspecionando o piso de uma piscina azul" loading="lazy"><img src="img/manometro.jpg" alt="Medidor de pressão debaixo d'água" loading="lazy"></div>
@@ -366,12 +382,6 @@ footer{background:var(--azul);color:#cfe3ee;padding:56px 0 28px;font-size:15px}
     <a class="btn btn-zap js-zap" href="#" data-msg="Olá, Syllas! Vi seu site e minha piscina está perdendo água. Pode me ajudar?"><svg><use href="#i-zap"/></svg>Minha piscina está vazando</a></div>
   </div>
   <div class="cartoes"><article class="cartao aparece"><img src="img/vinil.jpg" alt="Piscina com vinil azul" loading="lazy"><div><h3>Troca de vinil</h3><p>Vinil novo na piscina inteira.</p></div></article><article class="cartao aparece"><img src="img/azulejo.jpg" alt="Azulejos dentro da piscina" loading="lazy"><div><h3>Troca de azulejo</h3><p>Tira o danificado e coloca o novo.</p></div></article><article class="cartao aparece"><img src="img/trinca.jpg" alt="Trinca no revestimento de uma piscina" loading="lazy"><div><h3>Conserto de trinca</h3><p>Tratamento com resina epóxi.</p></div></article><article class="cartao aparece"><img src="img/canos-fundo.jpg" alt="Canos no fundo de uma piscina" loading="lazy"><div><h3>Isolamento de ralo</h3><p>Para quando a perda é pelo ralo de fundo.</p></div></article></div>
-</div></section>
-
-<section class="porque"><div class="caixa pq-grade">
-  <div class="pq-foto aparece"><img src="img/tecnico-fone.jpg" alt="Técnico com fone de ouvido escutando o vazamento na beira da piscina" loading="lazy"></div>
-  <div class="aparece"><span class="tag">Por que a SB Shark</span><h2>Aparelho certo, para quebrar só onde precisa</h2><p class="sub">Com fone de escuta, câmera e mergulho, a gente procura o vazamento primeiro. A obra, se precisar, fica só no lugar do problema.</p>
-  <div class="vant"><div class="v"><div class="ic"><svg><use href="#i-radar"/></svg></div><div><b>Equipamento</b><span>Escuta eletrônica, câmera e teste de pressão.</span></div></div><div class="v"><div class="ic"><svg><use href="#i-piscina"/></svg></div><div><b>Mergulho</b><span>Inspeção com a piscina cheia.</span></div></div><div class="v"><div class="ic"><svg><use href="#i-chave"/></svg></div><div><b>Acha e conserta</b><span>Também fazemos o reparo.</span></div></div><div class="v"><div class="ic"><svg><use href="#i-doc"/></svg></div><div><b>Laudo técnico</b><span>Com fotos e filmagem do que foi achado.</span></div></div><div class="v"><div class="ic"><svg><use href="#i-escudo"/></svg></div><div><b>Garantia</b><span>O serviço tem garantia.</span></div></div><div class="v"><div class="ic"><svg><use href="#i-ok"/></svg></div><div><b>Pós-venda</b><span>Se precisar, a gente volta.</span></div></div></div></div>
 </div></section>
 
 <section id="servicos"><div class="caixa">
