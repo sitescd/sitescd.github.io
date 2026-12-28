@@ -217,8 +217,10 @@ h2{font-size:clamp(32px,5vw,46px);font-weight:800;color:var(--azul);margin-botto
 .onde{background:var(--fundo)}
 .onde-grade{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
 .cidades{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
-.cidades span{background:#fff;border:1.5px solid var(--linha);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;color:var(--azul)}
-.cidades span.casa{background:var(--azul);color:#fff;border-color:var(--azul)}
+.cidades button{cursor:pointer;font-family:inherit;line-height:1.3;transition:background .2s,color .2s,border-color .2s;background:#fff;border:1.5px solid var(--linha);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;color:var(--azul)}
+.cidades button:hover{border-color:var(--agua);background:var(--agua-clara)}
+.cidades button.casa{background:var(--azul);color:#fff;border-color:var(--azul)}
+.cid-ok{margin:0 0 14px;color:var(--suave);font-size:15px}.cid-ok a{font-weight:700;color:var(--azul);text-decoration:underline}
 .mapa{border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);height:280px;background:#dde6ee}
 .mapa iframe{width:100%;height:100%;border:0}
 .pedido{background:#fff;border-radius:22px;padding:28px;box-shadow:var(--sombra);border:1px solid var(--linha)}
@@ -434,8 +436,9 @@ footer{background:var(--azul);color:#cfe3ee;padding:56px 0 28px;font-size:15px}
 
 <section class="onde" id="orcamento" style="background:#fff"><div class="caixa onde-grade">
   <div class="aparece"><span class="tag">Onde atendemos</span><h2>Itatiba e até 150 km em volta</h2><p class="sub">Não achou sua cidade? Pergunte no WhatsApp.</p>
-  <div class="cidades"><span class=casa>Itatiba</span><span>Campinas</span><span>Jundiaí</span><span>Vinhedo</span><span>Valinhos</span><span>Indaiatuba</span><span>Itu</span><span>Sorocaba</span><span>Cabreúva</span><span>Atibaia</span><span>Bragança Paulista</span><span>Sumaré</span><span>Hortolândia</span><span>Americana</span><span>Limeira</span></div>
-  <div class="mapa"><iframe title="Mapa da região de Itatiba" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Itatiba%20-%20SP&amp;z=9&amp;output=embed"></iframe></div></div>
+  <div class="cidades" id="cidades"><button type="button" class="casa" data-c="" aria-pressed="true">Toda a região</button><button type="button" data-c="Itatiba" aria-pressed="false">Itatiba</button><button type="button" data-c="Campinas" aria-pressed="false">Campinas</button><button type="button" data-c="Jundiaí" aria-pressed="false">Jundiaí</button><button type="button" data-c="Vinhedo" aria-pressed="false">Vinhedo</button><button type="button" data-c="Valinhos" aria-pressed="false">Valinhos</button><button type="button" data-c="Indaiatuba" aria-pressed="false">Indaiatuba</button><button type="button" data-c="Itu" aria-pressed="false">Itu</button><button type="button" data-c="Sorocaba" aria-pressed="false">Sorocaba</button><button type="button" data-c="Cabreúva" aria-pressed="false">Cabreúva</button><button type="button" data-c="Atibaia" aria-pressed="false">Atibaia</button><button type="button" data-c="Bragança Paulista" aria-pressed="false">Bragança Paulista</button><button type="button" data-c="Sumaré" aria-pressed="false">Sumaré</button><button type="button" data-c="Hortolândia" aria-pressed="false">Hortolândia</button><button type="button" data-c="Americana" aria-pressed="false">Americana</button><button type="button" data-c="Limeira" aria-pressed="false">Limeira</button></div>
+  <p class="cid-ok" id="cid-ok" aria-live="polite">Toque na sua cidade para ver no mapa.</p>
+  <div class="mapa"><iframe id="mapa" title="Mapa da região de Itatiba" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Itatiba%20-%20SP&amp;z=9&amp;output=embed"></iframe></div></div>
   <form class="pedido aparece" id="pedido">
     <h3>Peça seu orçamento</h3><p>Preencha rapidinho: a mensagem já vai pronta para o nosso WhatsApp.</p>
     <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" placeholder="Ex.: Ana"></div>
@@ -495,6 +498,20 @@ footer{background:var(--azul);color:#cfe3ee;padding:56px 0 28px;font-size:15px}
     if (alvo && alvo.classList.contains("serv")) { alvo.classList.add("alvo"); setTimeout(function(){ alvo.classList.remove("alvo"); }, 1800); }
   });
 
+  // 28/12 (Caio): tocar na cidade mostra no mapa e já preenche a cidade no pedido
+  var cx = document.getElementById("cidades"), mapa = document.getElementById("mapa"), aviso = document.getElementById("cid-ok"), campo = document.getElementById("f-cid"), posta = "";
+  cx.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b || b.classList.contains("casa")) return;
+    cx.querySelectorAll("button").forEach(function(x){ x.classList.toggle("casa", x === b); x.setAttribute("aria-pressed", x === b); });
+    var c = b.getAttribute("data-c");
+    // troca sem criar passo no "voltar" do celular
+    var url = "https://maps.google.com/maps?q=" + encodeURIComponent((c || "Itatiba") + " - SP") + "&z=" + (c ? 12 : 9) + "&output=embed";
+    var novo = mapa.cloneNode(false); novo.removeAttribute("loading"); novo.src = url; novo.title = c ? "Mapa de " + c : "Mapa da região de Itatiba"; mapa.replaceWith(novo); mapa = novo;
+    if (!campo.value.trim() || campo.value === posta) { campo.value = c; posta = c; }
+    if (!c) { aviso.textContent = "Toque na sua cidade para ver no mapa."; return; }
+    aviso.textContent = "Atendemos " + c + ". ";
+    var a = document.createElement("a"); a.href = link("Olá, Syllas! Vi seu site e quero um orçamento de caça vazamento em " + c + "."); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Chamar no WhatsApp"; aviso.appendChild(a);
+  });
   // pedido de orçamento -> mensagem pronta no WhatsApp
   document.getElementById("pedido").addEventListener("submit", function(e){
     e.preventDefault();
