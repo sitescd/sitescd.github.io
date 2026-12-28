@@ -438,7 +438,7 @@ footer{background:var(--azul);color:#cfe3ee;padding:56px 0 28px;font-size:15px}
   <div class="aparece"><span class="tag">Onde atendemos</span><h2>Itatiba e até 150 km em volta</h2><p class="sub">Não achou sua cidade? Pergunte no WhatsApp.</p>
   <div class="cidades" id="cidades"><button type="button" class="casa" data-c="" aria-pressed="true">Toda a região</button><button type="button" data-c="Itatiba" aria-pressed="false">Itatiba</button><button type="button" data-c="Campinas" aria-pressed="false">Campinas</button><button type="button" data-c="Jundiaí" aria-pressed="false">Jundiaí</button><button type="button" data-c="Vinhedo" aria-pressed="false">Vinhedo</button><button type="button" data-c="Valinhos" aria-pressed="false">Valinhos</button><button type="button" data-c="Indaiatuba" aria-pressed="false">Indaiatuba</button><button type="button" data-c="Itu" aria-pressed="false">Itu</button><button type="button" data-c="Sorocaba" aria-pressed="false">Sorocaba</button><button type="button" data-c="Cabreúva" aria-pressed="false">Cabreúva</button><button type="button" data-c="Atibaia" aria-pressed="false">Atibaia</button><button type="button" data-c="Bragança Paulista" aria-pressed="false">Bragança Paulista</button><button type="button" data-c="Sumaré" aria-pressed="false">Sumaré</button><button type="button" data-c="Hortolândia" aria-pressed="false">Hortolândia</button><button type="button" data-c="Americana" aria-pressed="false">Americana</button><button type="button" data-c="Limeira" aria-pressed="false">Limeira</button></div>
   <p class="cid-ok" id="cid-ok" aria-live="polite">Toque na sua cidade para ver no mapa.</p>
-  <div class="mapa"><iframe id="mapa" title="Mapa da região de Itatiba" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Itatiba%20-%20SP&amp;z=9&amp;output=embed"></iframe></div></div>
+  <div class="mapa"><iframe id="mapa" title="Mapa da região de Itatiba" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Itatiba%20-%20SP&amp;ll=-23.03,-47.0&amp;z=8&amp;output=embed"></iframe></div></div>
   <form class="pedido aparece" id="pedido">
     <h3>Peça seu orçamento</h3><p>Preencha rapidinho: a mensagem já vai pronta para o nosso WhatsApp.</p>
     <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" placeholder="Ex.: Ana"></div>
@@ -499,13 +499,16 @@ footer{background:var(--azul);color:#cfe3ee;padding:56px 0 28px;font-size:15px}
   });
 
   // 28/12 (Caio): tocar na cidade mostra no mapa e já preenche a cidade no pedido
+  // VISTA = centro e distância do mapa para o contorno da cidade aparecer inteiro (limites do IBGE)
+  var VISTA = {"":[-23.03,-47.0,8],"Itatiba":[-23.0144,-46.8021,11],"Campinas":[-22.8952,-47.0311,10],"Jundiaí":[-23.2016,-46.9077,10],"Vinhedo":[-23.0608,-46.9729,11],"Valinhos":[-22.9806,-46.9751,11],"Indaiatuba":[-23.112,-47.1949,10],"Itu":[-23.2973,-47.2776,10],"Sorocaba":[-23.4705,-47.4347,10],"Cabreúva":[-23.3131,-47.0752,10,"Cabreúva, SP, 13315-000"],"Atibaia":[-23.1296,-46.5737,11],"Bragança Paulista":[-22.9366,-46.5629,10],"Sumaré":[-22.8471,-47.2617,11],"Hortolândia":[-22.8703,-47.2083,11],"Americana":[-22.7242,-47.262,11],"Limeira":[-22.602,-47.3618,10]};
   var cx = document.getElementById("cidades"), mapa = document.getElementById("mapa"), aviso = document.getElementById("cid-ok"), campo = document.getElementById("f-cid"), posta = "";
   cx.addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b || b.classList.contains("casa")) return;
     cx.querySelectorAll("button").forEach(function(x){ x.classList.toggle("casa", x === b); x.setAttribute("aria-pressed", x === b); });
     var c = b.getAttribute("data-c");
+    var v = VISTA[c];
     // troca sem criar passo no "voltar" do celular
-    var url = "https://maps.google.com/maps?q=" + encodeURIComponent((c || "Itatiba") + " - SP") + "&z=" + (c ? 12 : 9) + "&output=embed";
+    var url = "https://maps.google.com/maps?q=" + encodeURIComponent(v[3] || (c || "Itatiba") + " - SP") + "&ll=" + v[0] + "," + v[1] + "&z=" + v[2] + "&output=embed";
     var novo = mapa.cloneNode(false); novo.removeAttribute("loading"); novo.src = url; novo.title = c ? "Mapa de " + c : "Mapa da região de Itatiba"; mapa.replaceWith(novo); mapa = novo;
     if (!campo.value.trim() || campo.value === posta) { campo.value = c; posta = c; }
     if (!c) { aviso.textContent = "Toque na sua cidade para ver no mapa."; return; }
