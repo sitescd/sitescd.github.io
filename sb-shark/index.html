@@ -463,8 +463,8 @@ footer{background:var(--azul);color:#cfe3ee;padding:56px 0 28px;font-size:15px}
 <script>
 (function(){
   // NÚMEROS DO SITE: trocar SÓ AQUI (só dígitos, com DDD). O primeiro recebe o WhatsApp e o botão de ligar.
-  // Provisório: número da ficha do Google. Entram os chips novos, DDD 11 e DDD 19.
-  var NUMEROS = ["11966100419"];
+  // 28/12: número novo da empresa, DDD 19 (Veloso mandou em 24/12). Falta o DDD 11: entra em segundo.
+  var NUMEROS = ["19990410837"];
   var ZAP = "55" + NUMEROS[0];
   function bonito(n){ return "(" + n.slice(0,2) + ") " + n.slice(2,-4) + "-" + n.slice(-4); }
   document.querySelectorAll(".js-tel").forEach(function(a){ a.href = "tel:+55" + NUMEROS[0]; a.querySelector(".num").textContent = bonito(NUMEROS[0]); });
